@@ -77,9 +77,7 @@
     const n = narrow();
     stage.dataset.narrow = n;
     s0 = n ? (0.94 * sw) / HB.w : Math.min((0.86 * sw) / HB.w, (0.74 * sh) / HB.h);
-    // big screens: the wall's height fills the screen (a little extra under the soft edges).
-    // phones: a wide band across the middle, so you see several videos instead of one giant tile.
-    s1 = ((n ? 0.62 : 1.08) * sh) / H;
+    s1 = (sh / H) * 1.08; // the wall's height fills the screen (phones too), a little extra under the soft edges
   };
   const lerp = (a, b, t) => a + (b - a) * t;
   const place = () => {
