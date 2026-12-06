@@ -1,7 +1,7 @@
 {
   "_help": "ONE list of wall videos for BOTH sites. Your own clips: run import-clips.mjs on your 'Video wall' folder (adds them here). Reorder items to change the wall; the FIRST item is the big opening video. Then run sync.mjs. 'delivered' = your real total (null hides it).",
   "year": 2026,
-  "delivered": null,
+  "delivered": 2000,
   "headline": "frame by frame.",
   "items": [
     {
