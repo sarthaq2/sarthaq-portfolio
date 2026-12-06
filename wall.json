@@ -1,0 +1,276 @@
+{
+  "_help": "ONE list of wall videos for BOTH sites. Your own clips: run import-clips.mjs on your 'Video wall' folder (adds them here). Reorder items to change the wall; the FIRST item is the big opening video. Then run sync.mjs. 'delivered' = your real total (null hides it).",
+  "year": 2026,
+  "delivered": null,
+  "headline": "frame by frame.",
+  "items": [
+    {
+      "file": "dubai-is-building-the-world-s-most-insane-airport-29-animation",
+      "title": "Dubai Is Building the World’s Most Insane Airport",
+      "format": "16:9",
+      "hd": true
+    },
+    {
+      "file": "760-million-year-old-mysterious-comet-entered-our-solar-system-3i-atla",
+      "title": "760 Million Year Old Mysterious Comet Entered Our Solar System: 3I/ATLAS",
+      "format": "16:9"
+    },
+    {
+      "file": "comp-1-1",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "dubai-is-building-the-world-s-most-insane-airport-73-animation",
+      "title": "Dubai Is Building the World’s Most Insane Airport",
+      "format": "16:9"
+    },
+    {
+      "file": "epstein-files-story-explained-25-animation",
+      "title": "Epstein Files: Story Explained",
+      "format": "16:9"
+    },
+    {
+      "file": "final-2-019-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "fifa-2026-engineering-masterpiece-at-t-stadium-24-animation",
+      "title": "FIFA 2026: Engineering Masterpiece AT&T Stadium",
+      "format": "16:9"
+    },
+    {
+      "file": "fifa-2026-engineering-masterpiece-at-t-stadium-27-animation",
+      "title": "FIFA 2026: Engineering Masterpiece AT&T Stadium",
+      "format": "16:9"
+    },
+    {
+      "file": "final-2-020-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "found-in-amazon-10x-bigger-than-anaconda-53-animation",
+      "title": "Found in Amazon... 10X Bigger Than Anaconda",
+      "format": "16:9"
+    },
+    {
+      "file": "final-2-021-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "fourth-draft-001-animation",
+      "title": "Animation",
+      "format": "16:9"
+    },
+    {
+      "file": "fourth-draft-075-animation",
+      "title": "Animation",
+      "format": "16:9"
+    },
+    {
+      "file": "final-2-022-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "fourth-draft-076-animation",
+      "title": "Animation",
+      "format": "16:9"
+    },
+    {
+      "file": "fourth-draft-077-animation",
+      "title": "Animation",
+      "format": "16:9"
+    },
+    {
+      "file": "final-2-023-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "fourth-draft-078-animation",
+      "title": "Animation",
+      "format": "16:9"
+    },
+    {
+      "file": "greatest-train-robbery-of-all-times-80-animation",
+      "title": "Greatest Train Robbery of All Times",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v1-d3-012-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "how-engineers-saved-the-leaning-tower-of-pisa-27-animation",
+      "title": "How Engineers Saved the Leaning Tower of Pisa",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v1-d3-014-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "how-engineers-saved-the-leaning-tower-of-pisa-30-animation",
+      "title": "How Engineers Saved the Leaning Tower of Pisa",
+      "format": "16:9"
+    },
+    {
+      "file": "how-pluto-was-discovered-by-mistake-35-animation",
+      "title": "How Pluto was Discovered By Mistake",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v1-d3-015-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "nepal-flood-disaster-why-early-warning-system-failed-23-animation",
+      "title": "Nepal Flood Disaster: Why the Early Warning System Failed",
+      "format": "16:9"
+    },
+    {
+      "file": "the-deadliest-river-on-earth-29-animation",
+      "title": "The Deadliest River on Earth!",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v1-d3-016-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "the-most-insane-plan-ever-proposed-to-recover-titanic-5-animation",
+      "title": "The Most Insane Plan Ever Proposed to Recover Titanic",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v2-d2-001-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "the-mystery-of-viral-penguin-video-41-animation",
+      "title": "The Mystery of Viral Penguin Video",
+      "format": "16:9"
+    },
+    {
+      "file": "what-voyager-1-saw-before-its-cameras-went-dark-forever-49-animation",
+      "title": "What Voyager 1 Saw Before Its Cameras Went Dark Forever",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v3-d1-001-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "what-voyager-1-saw-before-its-cameras-went-dark-forever-70-animation",
+      "title": "What Voyager 1 Saw Before Its Cameras Went Dark Forever",
+      "format": "16:9"
+    },
+    {
+      "file": "what-s-hidden-inside-a-sperm-whale-27-animation",
+      "title": "What’s Hidden Inside a Sperm Whale?",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v3-d1-002-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "why-america-russia-and-china-are-after-greenland-36-animation",
+      "title": "Why America, Russia and China are After Greenland",
+      "format": "16:9"
+    },
+    {
+      "file": "why-do-airports-keep-changing-runway-numbers-16-animation",
+      "title": "Why Do Airports Keep Changing Runway Numbers?",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v3-d1-003-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "why-iran-is-impossible-to-conquer-13-animation",
+      "title": "Why Iran Is Impossible to Conquer",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v4-d4-001-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "why-is-mbs-s-biggest-mega-project-failing-downfall-of-saudi-75-animati",
+      "title": "Why Is MBS’s Biggest Mega Project Failing? Downfall of Saudi!",
+      "format": "16:9"
+    },
+    {
+      "file": "why-rebuilding-the-taj-mahal-is-almost-impossible-60-animation",
+      "title": "Why Rebuilding the TAJ MAHAL Is Almost Impossible",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v4-d4-002-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    },
+    {
+      "file": "why-scientists-are-putting-real-brains-inside-computers-13-animation",
+      "title": "Why Scientists Are Putting Real Brains Inside Computers",
+      "format": "16:9"
+    },
+    {
+      "file": "worst-mid-air-crash-in-aviation-history-14-animation",
+      "title": "Worst Mid-Air Crash in Aviation History",
+      "format": "16:9"
+    },
+    {
+      "file": "robperkins-may-v4-d4-003-animation",
+      "title": "Short-form animation",
+      "format": "9:16"
+    }
+  ],
+  "mosaic": {
+    "gap": 8,
+    "height": 1080,
+    "panels": [
+      {
+        "video": "wall-panel-1.mp4",
+        "poster": "wall-panel-1.jpg",
+        "width": 1624,
+        "height": 1080
+      },
+      {
+        "video": "wall-panel-2.mp4",
+        "poster": "wall-panel-2.jpg",
+        "width": 1896,
+        "height": 1080
+      },
+      {
+        "video": "wall-panel-3.mp4",
+        "poster": "wall-panel-3.jpg",
+        "width": 2168,
+        "height": 1080
+      }
+    ],
+    "hero": {
+      "panel": 0,
+      "file": "dubai-is-building-the-world-s-most-insane-airport-29-animation",
+      "x": 272,
+      "y": 272,
+      "w": 1080,
+      "h": 536
+    }
+  }
+}
