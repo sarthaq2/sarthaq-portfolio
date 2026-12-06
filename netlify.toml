@@ -1,0 +1,10 @@
+# Netlify settings: plain static site, no build step.
+[build]
+  publish = "."
+  command = ""
+
+# Wall videos and posters never change name without changing content, so cache them for a day.
+[[headers]]
+  for = "/clips/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
