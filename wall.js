@@ -76,8 +76,9 @@
     sw = stage.clientWidth; sh = stage.clientHeight;
     const n = narrow();
     stage.dataset.narrow = n;
-    s0 = n ? (0.94 * sw) / HB.w : Math.min((0.86 * sw) / HB.w, (0.74 * sh) / HB.h);
     s1 = (sh / H) * 1.08; // the wall's height fills the screen (phones too), a little extra under the soft edges
+    s0 = n ? (0.94 * sw) / HB.w : Math.min((0.86 * sw) / HB.w, (0.74 * sh) / HB.h);
+    s0 = Math.max(s0, s1 * 1.2); // never start smaller than the end: on tall screens that left black bars above and below
   };
   const lerp = (a, b, t) => a + (b - a) * t;
   const place = () => {
