@@ -112,7 +112,7 @@ figcaption { margin-top:1rem; font-weight:800; font-size:clamp(1.1rem,1.7vw,1.4r
 
 /* ---------- zoom-out wall ---------- */
 .wall { position:relative; height:340svh; }
-.stage { --e:0; position:sticky; top:0; height:100svh; overflow:hidden; background:var(--bg); -webkit-user-select:none; user-select:none; }
+.stage { --e:0; position:sticky; top:0; height:100svh; overflow:hidden; background:transparent; /* see-through: the wall fades into the page glow, no hard line where the section ends */ -webkit-user-select:none; user-select:none; }
 /* soft edges on all four sides: the wall really fades out (a mask). The mask sits on its own GPU layer
    and the moving wall on another, so the browser blends them without repainting every frame. */
 .view { position:absolute; inset:0; overflow:hidden; will-change:transform; transform:translateZ(0);
