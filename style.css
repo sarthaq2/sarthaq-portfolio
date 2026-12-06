@@ -116,8 +116,10 @@ figcaption { margin-top:1rem; font-weight:800; font-size:clamp(1.1rem,1.7vw,1.4r
 /* soft edges on all four sides: the wall really fades out (a mask). The mask sits on its own GPU layer
    and the moving wall on another, so the browser blends them without repainting every frame. */
 .view { position:absolute; inset:0; overflow:hidden; will-change:transform; transform:translateZ(0);
-  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);
-  -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent); mask-composite:intersect; }
+  /* deep, smooth fades: the wall dissolves into the background instead of being cut at the screen edge */
+  --fv:linear-gradient(to bottom,transparent 0%,rgb(0 0 0/.06) 3%,rgb(0 0 0/.22) 7%,rgb(0 0 0/.5) 11%,rgb(0 0 0/.8) 15%,#000 19%,#000 81%,rgb(0 0 0/.8) 85%,rgb(0 0 0/.5) 89%,rgb(0 0 0/.22) 93%,rgb(0 0 0/.06) 97%,transparent 100%);
+  --fh:linear-gradient(to right,transparent 0%,rgb(0 0 0/.08) 2%,rgb(0 0 0/.28) 5%,rgb(0 0 0/.6) 8.5%,rgb(0 0 0/.88) 11.5%,#000 14%,#000 86%,rgb(0 0 0/.88) 88.5%,rgb(0 0 0/.6) 91.5%,rgb(0 0 0/.28) 95%,rgb(0 0 0/.08) 98%,transparent 100%);
+  -webkit-mask-image:var(--fv),var(--fh); -webkit-mask-composite:source-in; mask-image:var(--fv),var(--fh); mask-composite:intersect; }
 @media (max-aspect-ratio:9/10) { .wall { height:270svh; } }
 .stage[data-narrow=true] .wall-arrows { align-items:flex-end; justify-content:center; gap:1.25rem; padding-bottom:9svh; }
 .stage[data-narrow=true] .wall-arrows .arrow { width:46px; height:46px; }
