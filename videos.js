@@ -7,7 +7,11 @@ const LONG = [
   { id: "4AZLW2neVLE", label: "Faceless Videos" },
   { id: "46wsE75SiFI", label: "Documentary Style" },
   { id: "_3gZugk2q_8", label: "Informative Videos" },
-  // add 4 more long videos here
+  // copies for now: replace the id and label on these 4 with new videos
+  { id: "A_n-I6fhZH4", label: "Mr Beast Type Videos" },
+  { id: "4AZLW2neVLE", label: "Faceless Videos" },
+  { id: "46wsE75SiFI", label: "Documentary Style" },
+  { id: "_3gZugk2q_8", label: "Informative Videos" },
 ];
 
 const SHORT = [
@@ -17,5 +21,4 @@ const SHORT = [
   { id: "qfsyuBXEpPs", label: "Devin Jatho Style" },
   { id: "7HdqxduqfCs", label: "Talking Head Videos" },
   { id: "r_Ly6OsVY_w", label: "Premium TH Videos" },
-  // add 2 or 3 more shorts here (or replace the last row)
 ];

@@ -3,7 +3,7 @@
 (async () => {
   const section = document.getElementById("wall");
   let data;
-  try { data = await (await fetch("wall.json")).json(); } catch { section.remove(); return; }
+  try { data = await (await fetch("wall.json", { cache: "no-cache" })).json(); } catch { section.remove(); return; }
   if (!data.items?.length) { section.remove(); return; }
   const local = ["localhost", "127.0.0.1"].includes(location.hostname);
 
@@ -19,6 +19,7 @@
   // brand strip, cycling through the panels.
   const M = data.mosaic;
   if (!M?.panels?.length) { section.remove(); return; }
+  const q = M.v ? `?v=${M.v}` : ""; // new version tag after each re-render, so nobody sees old cached panels
   const hero = data.items[0];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const G = M.gap, H = M.height;
@@ -30,11 +31,14 @@
     v.setAttribute("controlslist", "nodownload nofullscreen noplaybackrate noremoteplayback");
     v.setAttribute("aria-hidden", "true");
   };
+  // Big, sharp panels for large screens; lighter 1080p copies for phones and small screens.
+  const bigScreen = innerWidth >= 900 && innerHeight * (devicePixelRatio || 1) >= 1100;
+  const narrow = () => innerWidth / innerHeight < 0.9; // phones held upright
   let acc = 0;
   const panels = M.panels.map((p, i) => {
     const v = document.createElement("video");
-    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "none", poster: `clips/${p.poster}` });
-    v.dataset.src = `clips/${p.video}`; // loaded only when the wall is reached
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: "none", poster: `clips/${p.poster}${q}` });
+    v.dataset.src = `clips/${bigScreen || !p.small ? p.video : p.small}${q}`; // loaded only when the wall is reached
     lock(v);
     v.className = "panel";
     v.style.width = p.width + "px";
@@ -58,8 +62,8 @@
   h.setAttribute("aria-label", hero.title);
   h.style.cssText = `width:${HB.w}px;height:${HB.h}px;top:${HB.y}px`;
   const hv = document.createElement("video");
-  Object.assign(hv, { muted: true, loop: true, playsInline: true, preload: "none", poster: `clips/${hero.file}.jpg` });
-  hv.dataset.src = `clips/${hero.file}${hero.hd ? "-hd" : ""}.mp4`;
+  Object.assign(hv, { muted: true, loop: true, playsInline: true, preload: "none", poster: `clips/${hero.file}.jpg${q}` });
+  hv.dataset.src = `clips/${hero.file}${hero.hd && !narrow() ? "-hd" : ""}.mp4${q}`;
   lock(hv);
   h.append(hv);
   canvas.append(h);
@@ -70,8 +74,12 @@
   const SPEED = 24; // px of wall per second
   const measure = () => {
     sw = stage.clientWidth; sh = stage.clientHeight;
-    s0 = Math.min((0.86 * sw) / HB.w, (0.74 * sh) / HB.h);
-    s1 = (sh / H) * 1.08; // the wall's height fills the screen, a little extra under the soft edges
+    const n = narrow();
+    stage.dataset.narrow = n;
+    s0 = n ? (0.94 * sw) / HB.w : Math.min((0.86 * sw) / HB.w, (0.74 * sh) / HB.h);
+    // big screens: the wall's height fills the screen (a little extra under the soft edges).
+    // phones: a wide band across the middle, so you see several videos instead of one giant tile.
+    s1 = ((n ? 0.62 : 1.08) * sh) / H;
   };
   const lerp = (a, b, t) => a + (b - a) * t;
   const place = () => {

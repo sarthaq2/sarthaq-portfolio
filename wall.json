@@ -5,10 +5,15 @@
   "headline": "frame by frame.",
   "items": [
     {
-      "file": "dubai-is-building-the-world-s-most-insane-airport-29-animation",
-      "title": "Dubai Is Building the World’s Most Insane Airport",
+      "file": "the-deadliest-river-on-earth-29-animation",
+      "title": "The Deadliest River on Earth!",
       "format": "16:9",
       "hd": true
+    },
+    {
+      "file": "dubai-is-building-the-world-s-most-insane-airport-29-animation",
+      "title": "Dubai Is Building the World’s Most Insane Airport",
+      "format": "16:9"
     },
     {
       "file": "760-million-year-old-mysterious-comet-entered-our-solar-system-3i-atla",
@@ -136,11 +141,6 @@
       "format": "16:9"
     },
     {
-      "file": "the-deadliest-river-on-earth-29-animation",
-      "title": "The Deadliest River on Earth!",
-      "format": "16:9"
-    },
-    {
       "file": "robperkins-may-v1-d3-016-animation",
       "title": "Short-form animation",
       "format": "9:16"
@@ -242,35 +242,39 @@
     }
   ],
   "mosaic": {
-    "gap": 8,
-    "height": 1080,
+    "gap": 10,
+    "height": 1440,
     "panels": [
       {
         "video": "wall-panel-1.mp4",
+        "small": "wall-panel-1-sd.mp4",
         "poster": "wall-panel-1.jpg",
-        "width": 1624,
-        "height": 1080
+        "width": 2164,
+        "height": 1440
       },
       {
         "video": "wall-panel-2.mp4",
+        "small": "wall-panel-2-sd.mp4",
         "poster": "wall-panel-2.jpg",
-        "width": 1896,
-        "height": 1080
+        "width": 2528,
+        "height": 1440
       },
       {
         "video": "wall-panel-3.mp4",
+        "small": "wall-panel-3-sd.mp4",
         "poster": "wall-panel-3.jpg",
-        "width": 2168,
-        "height": 1080
+        "width": 2890,
+        "height": 1440
       }
     ],
     "hero": {
       "panel": 0,
-      "file": "dubai-is-building-the-world-s-most-insane-airport-29-animation",
-      "x": 272,
-      "y": 272,
-      "w": 1080,
-      "h": 536
-    }
+      "file": "the-deadliest-river-on-earth-29-animation",
+      "x": 361,
+      "y": 363,
+      "w": 1440,
+      "h": 714
+    },
+    "v": "44a4d38c6a"
   }
 }

@@ -1,10 +1,5 @@
 # Netlify settings: plain static site, no build step.
+# (No long cache on clips: the wall panels keep their names when re-rendered.)
 [build]
   publish = "."
   command = ""
-
-# Wall videos and posters never change name without changing content, so cache them for a day.
-[[headers]]
-  for = "/clips/*"
-  [headers.values]
-    Cache-Control = "public, max-age=86400"
