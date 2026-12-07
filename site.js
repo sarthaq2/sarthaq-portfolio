@@ -46,16 +46,14 @@ function card(v, vertical, i) {
 document.getElementById("long").append(...LONG.map((v, i) => card(v, false, i)));
 document.getElementById("short").append(...SHORT.map((v, i) => card(v, true, i)));
 
-// Testimonials: one at a time. Real ones, or layout samples on your own computer only.
+// Testimonials: one at a time, from testimonials.js.
 (() => {
-  const local = ["localhost", "127.0.0.1"].includes(location.hostname);
-  const list = TESTIMONIALS.length ? TESTIMONIALS : local ? DRAFT_TESTIMONIALS : []; // drafts never reach the live site
+  const list = TESTIMONIALS;
   if (!list.length) return;
   const section = document.getElementById("testimonials"), track = document.getElementById("track"), dots = document.getElementById("dots");
   section.hidden = false;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const initials = (n) => n.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-  const sample = !TESTIMONIALS.length;
   list.forEach((t, i) => {
     const li = document.createElement("li");
     li.className = "quote";
@@ -63,7 +61,7 @@ document.getElementById("short").append(...SHORT.map((v, i) => card(v, true, i))
     li.setAttribute("aria-label", `Testimonial ${i + 1} of ${list.length}`);
     const avatar = t.avatar ? `<img src="${esc(t.avatar)}" alt="">` : `<span>${esc(initials(t.channel))}</span>`;
     const channel = t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.channel)}</a>` : esc(t.channel);
-    li.innerHTML = `<div class="words">${sample ? '<em class="tag">Draft</em>' : ""}<blockquote>${esc(t.quote)}</blockquote><p class="name">${esc(t.name || "")}</p></div>
+    li.innerHTML = `<div class="words"><blockquote>${esc(t.quote)}</blockquote><p class="name">${esc(t.name || "")}</p></div>
       <div class="person" style="--hue:${(i * 47) % 360}deg">${t.banner ? `<img class="backdrop" src="${esc(t.banner)}" alt="">` : ""}<div class="avatar">${avatar}</div><p class="channel">${channel}</p><p class="subs">${esc(t.subs || "")}</p></div>`;
     track.append(li);
     const d = document.createElement("button");

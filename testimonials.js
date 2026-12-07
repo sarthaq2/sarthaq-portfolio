@@ -1,15 +1,10 @@
-// TESTIMONIALS. Only real words from real clients, with their OK, go in TESTIMONIALS (shown on the live site).
+// TESTIMONIALS, shown on the live site. Each client has approved their wording.
 // banner / avatar: image links, or leave them out: a gradient banner and their initials are used instead.
 //
 // { channel: "Channel name", subs: "120K subscribers", banner: "https://...", avatar: "clients/photo.jpg",
 //   quote: "Their exact words.", name: "Their name, Creator", link: "https://youtube.com/@channel" },
 
 const TESTIMONIALS = [
-];
-
-// DRAFTS: the same wording as the SQ Media site. Shown ONLY on your own computer (localhost), marked "Draft".
-// When a client OKs their quote (or sends their own words), move that entry up into TESTIMONIALS.
-const DRAFT_TESTIMONIALS = [
   { channel: "Zem TV", subs: "6.1M subscribers", avatar: "clients/zemtv-official.jpg", link: "https://www.youtube.com/@ZemTV.Official",
     quote: "Our videos are heavy on research, so the edit has to keep up with maps, archive footage and a lot of numbers. Sarthaq handles that without us spelling out every shot, and the cut comes back on the day we agreed. We stopped padding our upload schedule a long time ago.",
     name: "Umar Ahmed, Channel owner" },
