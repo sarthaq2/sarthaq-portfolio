@@ -64,7 +64,7 @@ h1 { font-size:clamp(2.6rem,7.2vw,5.6rem); font-weight:900; letter-spacing:-.045
 .long { grid-template-columns:repeat(2,1fr); }
 /* long form gets more room on big screens: 4 across (8 videos = 2 neat rows) */
 @media (min-width:1200px) {
-  #long-form { width:min(1640px,100% - 2*clamp(1rem,4vw,3rem)); }
+  #long-form { width:min(1880px,100% - 2*clamp(1rem,2.5vw,2.5rem)); }
   .long { grid-template-columns:repeat(4,1fr); gap:clamp(1.5rem,2.4vw,2.25rem) clamp(1rem,1.4vw,1.5rem); }
   .long figcaption { font-size:clamp(1rem,1.15vw,1.2rem); }
   .long .play { width:clamp(48px,3.6vw,64px); }
