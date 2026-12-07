@@ -1,0 +1,10 @@
+// Cloudflare settings: a plain static site (no server code). Every file in this folder is served as-is,
+// except the ones listed in .assetsignore.
+{
+  "name": "sarthaq-portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
