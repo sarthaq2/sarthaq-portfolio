@@ -70,6 +70,7 @@
 
   // Scroll: start with the first video filling the screen, end with the wall filling the whole screen.
   const stage = document.getElementById("stage");
+  let lastE = "";
   let s0 = 1, s1 = 1, sw = 0, sh = 0, raf = 0, drift = 0, last = 0, onScreen = false, e = 0;
   const SPEED = 24; // px of wall per second
   const measure = () => {
@@ -89,13 +90,14 @@
     const half = sw / s / 2;
     for (const p of panels) {
       const k = Math.round((ax - (p.X + p.w / 2)) / T);
-      p.x = p.X + k * T;
-      p.v.style.left = p.x + "px";
+      const x = p.X + k * T;
+      if (x !== p.x || !p.v.style.left) { p.x = x; p.v.style.left = x + "px"; }
       const visible = onScreen && p.x < ax + half && p.x + p.w > ax - half;
       if (visible && p.v.paused && !reduce.matches) play(p.v);
       else if (!visible && !p.v.paused) p.v.pause();
     }
-    h.style.left = home.x + M.hero.x + "px";
+    const hl = home.x + M.hero.x + "px";
+    if (h.style.left !== hl) h.style.left = hl;
   };
   // Videos load and play only while the wall is on screen; everything pauses when you scroll away.
   let active = false, tickId = 0;
@@ -103,6 +105,7 @@
   const pauseAll = () => [hv, ...panels.map((p) => p.v)].forEach((v) => v.paused || v.pause());
   new IntersectionObserver(([entry]) => {
     active = entry.isIntersecting;
+    document.body.classList.toggle("wall-on", active);
     if (active) { last = 0; render(); if (!tickId && !reduce.matches) tickId = requestAnimationFrame(tick); }
     else { pauseAll(); cancelAnimationFrame(tickId); tickId = 0; }
   }, { rootMargin: "300px 0px" }).observe(section);
@@ -110,13 +113,16 @@
 
   const render = () => {
     if (!active) return;
+    // all reads first, then writes, so the browser doesn't have to recalculate the layout mid-frame
+    const sr = section.getBoundingClientRect(), r = stage.getBoundingClientRect();
     let p = 1;
-    if (!reduce.matches) { const travel = section.offsetHeight - stage.offsetHeight; p = travel > 0 ? Math.min(1, Math.max(0, -section.getBoundingClientRect().top / (travel * 0.7))) : 1; }
-    e = p * p * (3 - 2 * p);
-    stage.style.setProperty("--e", e.toFixed(4));
-    stage.dataset.done = e > 0.85 ? "true" : "false";
-    const r = stage.getBoundingClientRect();
+    if (!reduce.matches) { const travel = sr.height - r.height; p = travel > 0 ? Math.min(1, Math.max(0, -sr.top / (travel * 0.7))) : 1; }
     onScreen = r.bottom > 0 && r.top < innerHeight;
+    e = p * p * (3 - 2 * p);
+    const es = e.toFixed(4);
+    if (es !== lastE) { lastE = es; stage.style.setProperty("--e", es); }
+    const done = e > 0.85 ? "true" : "false";
+    if (stage.dataset.done !== done) stage.dataset.done = done;
     // the HD opening video is only needed while zooming; zoomed out, the panel shows the same clip
     const needHero = onScreen && e < 0.97 && !reduce.matches;
     needHero ? hv.paused && play(hv) : hv.paused || hv.pause();

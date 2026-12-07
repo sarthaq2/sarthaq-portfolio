@@ -16,6 +16,8 @@ img { display:block; max-width:100%; }
 .aurora i:nth-child(1) { --c:var(--pink); left:-28vmax; top:-32vmax; }
 .aurora i:nth-child(2) { --c:var(--blue); right:-32vmax; top:12vh; animation-duration:32s; animation-delay:-9s; }
 .aurora i:nth-child(3) { --c:var(--violet); left:12vw; bottom:-44vmax; opacity:.3; animation-duration:38s; animation-delay:-17s; }
+/* the drifting glow pauses while the video wall is on screen (the wall is the heavy part) */
+body.wall-on .aurora i { animation-play-state:paused; }
 @keyframes drift { 50% { transform:translate(8vmax,6vmax) scale(1.12); } 100% { transform:translate(-6vmax,10vmax) scale(.94); } }
 
 /* hero */
@@ -48,12 +50,13 @@ h1 { font-size:clamp(2.6rem,7.2vw,5.6rem); font-weight:900; letter-spacing:-.045
 .block { width:var(--wrap); margin:0 auto; padding-block:clamp(3rem,6vw,5.5rem); }
 .title { display:flex; align-items:center; justify-content:center; gap:clamp(.8rem,2vw,1.5rem); font-size:clamp(2.3rem,5.5vw,4.25rem); font-weight:900; letter-spacing:-.04em; margin-bottom:clamp(1.75rem,3.5vw,3rem); }
 /* film-strip line from the logo, gently running */
-.reel { flex:1; max-width:15rem; height:14px; border-radius:4px; opacity:.85;
+.reel { flex:1; max-width:15rem; height:14px; border-radius:4px; opacity:.85; position:relative; overflow:hidden; }
+.reel::before { content:""; position:absolute; top:0; bottom:0; left:-16px; right:0;
   background:linear-gradient(90deg,var(--pink),var(--blue));
   --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M0 0h16v14H0z M4 4h8v6H4z' fill-rule='evenodd'/%3E%3C/svg%3E");
-  -webkit-mask:var(--m) 0 0/16px 14px repeat-x; mask:var(--m) 0 0/16px 14px repeat-x; animation:run 2.4s linear infinite; }
-.reel:last-child { animation-direction:reverse; }
-@keyframes run { to { -webkit-mask-position:16px 0; mask-position:16px 0; } }
+  -webkit-mask:var(--m) 0 0/16px 14px repeat-x; mask:var(--m) 0 0/16px 14px repeat-x; will-change:transform; animation:run 2.4s linear infinite; }
+.reel:last-child::before { animation-direction:reverse; }
+@keyframes run { to { transform:translateX(16px); } }
 
 .grid { display:grid; gap:clamp(1.5rem,3vw,2.5rem) clamp(1rem,2.2vw,2rem); }
 .long { grid-template-columns:repeat(2,1fr); }
@@ -88,7 +91,7 @@ figcaption { margin-top:1rem; font-weight:800; font-size:clamp(1.1rem,1.7vw,1.4r
 
 /* hire */
 .hire { width:var(--wrap); margin:clamp(2rem,5vw,4rem) auto clamp(4rem,8vw,7rem); }
-.hire-card { position:relative; text-align:center; padding:clamp(3rem,7vw,5.5rem) 1.5rem; border-radius:28px; overflow:hidden; background:radial-gradient(120% 140% at 0% 0%,rgb(252 146 242/.28),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgb(23 144 255/.32),transparent 55%),rgb(255 255 255/.04); border:1px solid rgb(255 255 255/.12); backdrop-filter:blur(8px); }
+.hire-card { position:relative; text-align:center; padding:clamp(3rem,7vw,5.5rem) 1.5rem; border-radius:28px; overflow:hidden; background:radial-gradient(120% 140% at 0% 0%,rgb(252 146 242/.28),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgb(23 144 255/.32),transparent 55%),rgb(255 255 255/.04); border:1px solid rgb(255 255 255/.12); }
 .hire h2 { font-size:clamp(2.4rem,6.5vw,4.8rem); font-weight:900; letter-spacing:-.045em; line-height:1; }
 .hire p { margin:1rem 0 2rem; font-size:clamp(1.05rem,1.8vw,1.3rem); color:var(--soft); font-weight:600; }
 .hire .bye { margin:1.75rem 0 0; font-size:1rem; }
@@ -130,16 +133,16 @@ figcaption { margin-top:1rem; font-weight:800; font-size:clamp(1.1rem,1.7vw,1.4r
 .wall-arrows .arrow { background:rgb(255 255 255/.16); } .wall-arrows .arrow:hover, .wall-arrows .arrow:focus-visible { background:rgb(255 255 255/.3); }
 .canvas { position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; pointer-events:none; }
 .panel { position:absolute; top:0; display:block; max-width:none; opacity:calc(.35 + .65*var(--e)); }
-.hero-tile { position:absolute; overflow:hidden; z-index:2; border-radius:8px; box-shadow:0 0 0 calc(2px + 4px*var(--e)) rgb(155 123 255/calc(3.6*var(--e)*(1 - var(--e)))),0 0 120px -10px rgb(252 146 242/calc(.5 - .5*var(--e))); } /* glows while zooming out, gone at the end */
+.hero-tile { position:absolute; overflow:hidden; z-index:2; border-radius:8px; box-shadow:0 0 0 calc(2px + 4px*var(--e)) rgb(155 123 255/calc(3.6*var(--e)*(1 - var(--e)))); } /* a ring while zooming out, gone at the end */
 .hero-tile video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .hero-tile { opacity:clamp(0,calc((1 - var(--e))*12),1); }
 /* the wall dims a little at the end so the title reads, with no hard band */
 .stage::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:var(--e);
   background:radial-gradient(ellipse 70% 55% at 50% 62%,rgb(8 7 15/.78),rgb(8 7 15/.35) 70%,rgb(8 7 15/.15)); }
-.wall-intro { position:absolute; left:0; right:0; bottom:1.5rem; text-align:center; color:var(--soft); font-weight:700; opacity:clamp(0,calc(1 - var(--e)*5),1); pointer-events:none; }
+.wall-intro { will-change:opacity; position:absolute; left:0; right:0; bottom:1.5rem; text-align:center; color:var(--soft); font-weight:700; opacity:clamp(0,calc(1 - var(--e)*5),1); pointer-events:none; }
 .wall-intro span { display:inline-block; animation:nudge 1.6s ease-in-out infinite; }
 @keyframes nudge { 50% { transform:translateY(5px); } }
-.wall-text { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 clamp(1rem,4vw,3rem); padding-top:12vh; text-align:center; z-index:3;
+.wall-text { will-change:opacity,transform; position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 clamp(1rem,4vw,3rem); padding-top:12vh; text-align:center; z-index:3;
   text-shadow:0 2px 30px rgb(0 0 0/.6);
   opacity:clamp(0,calc((var(--e) - .62)*3.5),1); transform:translateY(calc((1 - clamp(0,calc((var(--e) - .62)*3.5),1))*24px)); pointer-events:none; }
 .wall-text .grad { text-shadow:none; } /* a shadow shows through see-through gradient letters and darkens them */
@@ -152,7 +155,7 @@ figcaption { margin-top:1rem; font-weight:800; font-size:clamp(1.1rem,1.7vw,1.4r
 /* ---------- testimonials: one big card at a time ---------- */
 .quotes .title { margin-bottom:clamp(1.5rem,3vw,2.5rem); }
 .track { list-style:none; padding:0; margin:0; }
-.quote { display:grid; grid-template-columns:1.35fr 1fr; min-height:min(30rem,70svh); border-radius:28px; overflow:hidden; background:rgb(255 255 255/.05); border:1px solid rgb(255 255 255/.12); backdrop-filter:blur(8px); animation:swap .55s cubic-bezier(.2,.7,.2,1); }
+.quote { display:grid; grid-template-columns:1.35fr 1fr; min-height:min(30rem,70svh); border-radius:28px; overflow:hidden; background:rgb(255 255 255/.05); border:1px solid rgb(255 255 255/.12); animation:swap .55s cubic-bezier(.2,.7,.2,1); }
 .quote[hidden] { display:none; }
 @keyframes swap { from { opacity:0; transform:translateX(24px); } }
 .words { display:flex; flex-direction:column; justify-content:center; padding:clamp(2rem,5vw,4.5rem); }
