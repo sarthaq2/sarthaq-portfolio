@@ -247,21 +247,18 @@
     "panels": [
       {
         "video": "wall-panel-1.mp4",
-        "small": "wall-panel-1-sd.mp4",
         "poster": "wall-panel-1.jpg",
         "width": 1624,
         "height": 1080
       },
       {
         "video": "wall-panel-2.mp4",
-        "small": "wall-panel-2-sd.mp4",
         "poster": "wall-panel-2.jpg",
         "width": 1898,
         "height": 1080
       },
       {
         "video": "wall-panel-3.mp4",
-        "small": "wall-panel-3-sd.mp4",
         "poster": "wall-panel-3.jpg",
         "width": 2170,
         "height": 1080
@@ -275,6 +272,6 @@
       "w": 1080,
       "h": 534
     },
-    "v": "c0420e08c6"
+    "v": "2074df089a"
   }
 }

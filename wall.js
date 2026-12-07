@@ -31,7 +31,7 @@
     v.setAttribute("controlslist", "nodownload nofullscreen noplaybackrate noremoteplayback");
     v.setAttribute("aria-hidden", "true");
   };
-  // 1080p panels for computers and tablets; lighter 720p copies for phones.
+  // One 1080p file per panel for every screen (the wall json no longer lists phone copies).
   const bigScreen = innerWidth >= 900 && Math.min(innerWidth, innerHeight) >= 600 && innerHeight * (devicePixelRatio || 1) >= 800;
   const narrow = () => innerWidth / innerHeight < 0.9; // phones held upright
   let acc = 0;
@@ -63,7 +63,7 @@
   h.style.cssText = `width:${HB.w}px;height:${HB.h}px;top:${HB.y}px`;
   const hv = document.createElement("video");
   Object.assign(hv, { muted: true, loop: true, playsInline: true, preload: "none", poster: `clips/${hero.file}.jpg${q}` });
-  hv.dataset.src = `clips/${hero.file}${hero.hd && !narrow() ? "-hd" : ""}.mp4${q}`;
+  hv.dataset.src = `clips/${hero.file}${hero.hd ? "-hd" : ""}.mp4${q}`;
   lock(hv);
   h.append(hv);
   canvas.append(h);
