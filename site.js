@@ -92,3 +92,15 @@ const io = new IntersectionObserver(
   { threshold: 0.12 }
 );
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+// Only what's on screen moves. Sections off screen have their animations paused (class "off"),
+// and a YouTube video you started stops (back to its picture) once you scroll it fully out of view.
+const offIo = new IntersectionObserver(
+  (entries) => entries.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)),
+  { rootMargin: "100px 0px" }
+);
+document.querySelectorAll("main > section").forEach((s) => offIo.observe(s));
+const playingIo = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting && e.target.querySelector("iframe") && stopPlaying) { stopPlaying(); stopPlaying = null; }
+}));
+document.querySelectorAll(".screen").forEach((s) => playingIo.observe(s));
