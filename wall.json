@@ -243,38 +243,38 @@
   ],
   "mosaic": {
     "gap": 10,
-    "height": 1440,
+    "height": 1080,
     "panels": [
       {
         "video": "wall-panel-1.mp4",
         "small": "wall-panel-1-sd.mp4",
         "poster": "wall-panel-1.jpg",
-        "width": 2164,
-        "height": 1440
+        "width": 1624,
+        "height": 1080
       },
       {
         "video": "wall-panel-2.mp4",
         "small": "wall-panel-2-sd.mp4",
         "poster": "wall-panel-2.jpg",
-        "width": 2528,
-        "height": 1440
+        "width": 1898,
+        "height": 1080
       },
       {
         "video": "wall-panel-3.mp4",
         "small": "wall-panel-3-sd.mp4",
         "poster": "wall-panel-3.jpg",
-        "width": 2890,
-        "height": 1440
+        "width": 2170,
+        "height": 1080
       }
     ],
     "hero": {
       "panel": 0,
       "file": "the-deadliest-river-on-earth-29-animation",
-      "x": 361,
-      "y": 363,
-      "w": 1440,
-      "h": 714
+      "x": 271,
+      "y": 273,
+      "w": 1080,
+      "h": 534
     },
-    "v": "44a4d38c6a"
+    "v": "c0420e08c6"
   }
 }

@@ -31,8 +31,8 @@
     v.setAttribute("controlslist", "nodownload nofullscreen noplaybackrate noremoteplayback");
     v.setAttribute("aria-hidden", "true");
   };
-  // Big, sharp panels for large screens; lighter 1080p copies for phones and small screens.
-  const bigScreen = innerWidth >= 900 && innerHeight * (devicePixelRatio || 1) >= 1100;
+  // 1080p panels for computers and tablets; lighter 720p copies for phones.
+  const bigScreen = innerWidth >= 900 && Math.min(innerWidth, innerHeight) >= 600 && innerHeight * (devicePixelRatio || 1) >= 800;
   const narrow = () => innerWidth / innerHeight < 0.9; // phones held upright
   let acc = 0;
   const panels = M.panels.map((p, i) => {
