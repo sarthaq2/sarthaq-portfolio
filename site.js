@@ -44,7 +44,7 @@ function card(v, vertical, i) {
 }
 
 document.getElementById("long").append(...LONG.map((v, i) => card(v, false, i)));
-document.getElementById("short").append(...SHORT.map((v, i) => card(v, true, i)));
+document.getElementById("short").append(...SHORT.map((v, i) => { const c = card(v, !v.wide, i); if (v.wide) c.classList.add("wide"); return c; }));
 
 // Testimonials: one at a time, from testimonials.js.
 (() => {
