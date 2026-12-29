@@ -5,11 +5,10 @@
 const LONG = [
   { id: "A_n-I6fhZH4", label: "MrBeast-Style Challenge" },
   { id: "46wsE75SiFI", label: "Cinematic Documentary" },
+  { id: "HLsCnS05t54", label: "SaaS Product Video" },
+  { id: "G3dZrTikyXc", label: "Podcast Trailer" },
   { id: "-9hkHy3Pq-0", label: "Geographic Map Animation" },
   { id: "4AZLW2neVLE", label: "Faceless Channel Edit" },
-  { id: "G3dZrTikyXc", label: "Podcast Trailer" },
-  { id: "_3gZugk2q_8", label: "Story-Driven Explainer" },
-  // the Ainomiq SaaS video goes here when it's ready, label "SaaS Product Video"
 ];
 
 // wide: true = a 16:9 video shown as a full-width row under the shorts
